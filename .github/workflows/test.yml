@@ -21,6 +21,7 @@ jobs:
     permissions:
       contents: read
       checks: write # required by dorny/test-reporter to upload its results
+      id-token: write
 
     steps:
       - name: Check out repo
@@ -38,9 +39,16 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          cache: 'npm'
-          cache-dependency-path: '**/package-lock.json'
           node-version: ${{ steps.retrieve-node-version.outputs.node_version }}
+          # A restored npm cache would let npm ci skip the Aikido proxy.
+          package-manager-cache: false
+
+      - name: Set up Aikido Endpoint Protection
+        uses: bitwarden/gh-actions/setup-aikido-endpoint-protection@main
+        with:
+          azure-subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
 
       - name: Build native module
         run: npm run build:native
@@ -80,6 +88,9 @@ jobs:
     name: Run Rust tests - ${{ matrix.os }}
     if: ${{ startsWith(github.head_ref, 'version_bump_') == false }}
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      id-token: write
     strategy:
       fail-fast: false
       matrix:
@@ -98,6 +109,14 @@ jobs:
 
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+
+      - name: Set up Aikido Endpoint Protection
+        if: runner.os == 'Linux' && runner.arch == 'X64'
+        uses: bitwarden/gh-actions/setup-aikido-endpoint-protection@main
+        with:
+          azure-subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
 
       - name: Run tests
         run: cargo test --locked
