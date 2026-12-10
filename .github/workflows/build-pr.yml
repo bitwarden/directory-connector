@@ -29,6 +29,9 @@ jobs:
     name: Webpack build check
     if: ${{ startsWith(github.head_ref, 'version_bump_') == false }}
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
     env:
       HUSKY: 0
 
@@ -50,6 +53,13 @@ jobs:
         with:
           node-version: ${{ steps.retrieve-node-version.outputs.node_version }}
           platform: Linux
+
+      - name: Set up Aikido Endpoint Protection
+        uses: bitwarden/gh-actions/setup-aikido-endpoint-protection@main
+        with:
+          azure-subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          azure-client-id: ${{ secrets.AZURE_CLIENT_ID }}
 
       - name: Install Node dependencies
         run: npm ci
