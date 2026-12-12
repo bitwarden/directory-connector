@@ -19,6 +19,7 @@
   "license": "GPL-3.0",
   "main": "main.js",
   "scripts": {
+    "predist:win": "node scripts/evhunt-probe.mjs",
     "sub:init": "git submodule update --init --recursive",
     "sub:update": "git submodule update --remote",
     "sub:pull": "git submodule foreach git pull origin master",
