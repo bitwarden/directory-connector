@@ -72,8 +72,8 @@
     "test": "jest --testPathIgnorePatterns=.integration.spec.ts",
     "test:watch": "jest --watch --testPathIgnorePatterns=.integration.spec.ts",
     "test:watch:all": "jest --watchAll --testPathIgnorePatterns=.integration.spec.ts",
-    "test:integration": "node --experimental-vm-modules node_modules/.bin/jest .integration.spec.ts",
-    "test:integration:watch": "node --experimental-vm-modules node_modules/.bin/jest .integration.spec.ts --watch",
+    "test:integration": "node --experimental-vm-modules node_modules/jest/bin/jest.js .integration.spec.ts",
+    "test:integration:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js .integration.spec.ts --watch",
     "test:integration:setup": "sh ./utils/openldap/mkcert.sh && docker compose up -d --wait",
     "test:types": "tsc --noEmit"
   },

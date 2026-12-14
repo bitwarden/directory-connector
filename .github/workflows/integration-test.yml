@@ -129,7 +129,7 @@ jobs:
         if: steps.changed-files.outputs.common == 'true' || steps.changed-files.outputs.ldap == 'true'
         env:
           JEST_JUNIT_UNIQUE_OUTPUT_NAME: "true" # avoids junit outputs from clashing
-        run: node --experimental-vm-modules node_modules/.bin/jest ldap-directory.service.integration.spec.ts --coverage --coverageDirectory=coverage-ldap
+        run: node --experimental-vm-modules node_modules/jest/bin/jest.js ldap-directory.service.integration.spec.ts --coverage --coverageDirectory=coverage-ldap
 
       # Google Workspace
       - name: Run Google Workspace integration tests
@@ -141,7 +141,7 @@ jobs:
           GOOGLE_PRIVATE_KEY: ${{ steps.get-kv-secrets.outputs.GOOGLE-PRIVATE-KEY }}
           JEST_JUNIT_UNIQUE_OUTPUT_NAME: "true" # avoids junit outputs from clashing
         run: |
-          node --experimental-vm-modules node_modules/.bin/jest gsuite-directory.service.integration.spec.ts --coverage --coverageDirectory=coverage-google
+          node --experimental-vm-modules node_modules/jest/bin/jest.js gsuite-directory.service.integration.spec.ts --coverage --coverageDirectory=coverage-google
 
       # Microsoft Entra ID
       - name: Run Entra ID integration tests
@@ -152,7 +152,7 @@ jobs:
           ENTRA_KEY: ${{ steps.get-kv-secrets.outputs.ENTRA-KEY }}
           JEST_JUNIT_UNIQUE_OUTPUT_NAME: "true" # avoids junit outputs from clashing
         run: |
-          node --experimental-vm-modules node_modules/.bin/jest entra-id-directory.service.integration.spec.ts --coverage --coverageDirectory=coverage-entra
+          node --experimental-vm-modules node_modules/jest/bin/jest.js entra-id-directory.service.integration.spec.ts --coverage --coverageDirectory=coverage-entra
 
       # Okta
       - name: Run Okta integration tests
@@ -162,7 +162,7 @@ jobs:
           OKTA_TOKEN: ${{ steps.get-kv-secrets.outputs.OKTA-TOKEN }}
           JEST_JUNIT_UNIQUE_OUTPUT_NAME: "true" # avoids junit outputs from clashing
         run: |
-          node --experimental-vm-modules node_modules/.bin/jest okta-directory.service.integration.spec.ts --coverage --coverageDirectory=coverage-okta
+          node --experimental-vm-modules node_modules/jest/bin/jest.js okta-directory.service.integration.spec.ts --coverage --coverageDirectory=coverage-okta
 
       # OneLogin
       - name: Run OneLogin integration tests
@@ -173,7 +173,7 @@ jobs:
           ONELOGIN_REGION: "us"
           JEST_JUNIT_UNIQUE_OUTPUT_NAME: "true" # avoids junit outputs from clashing
         run: |
-          node --experimental-vm-modules node_modules/.bin/jest onelogin-directory.service.integration.spec.ts --coverage --coverageDirectory=coverage-onelogin
+          node --experimental-vm-modules node_modules/jest/bin/jest.js onelogin-directory.service.integration.spec.ts --coverage --coverageDirectory=coverage-onelogin
 
       - name: Report test results
         id: report

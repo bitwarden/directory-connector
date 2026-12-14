@@ -55,10 +55,10 @@ jobs:
       # Tests in apps/ are typechecked when their app is built, so we just do it here for libs/
       # See https://bitwarden.atlassian.net/browse/EC-497
       - name: Run typechecking
-        run: pnpm run test:types --coverage
+        run: pnpm run test:types
 
       - name: Run tests
-        run: pnpm run test --coverage
+        run: pnpm run test
 
       - name: Report test results
         uses: dorny/test-reporter@a43b3a5f7366b97d083190328d2c652e1a8b6aa2 # v3.0.0
