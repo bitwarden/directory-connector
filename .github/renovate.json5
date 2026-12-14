@@ -74,5 +74,9 @@
     // level is not sufficient.
     // FIXME: remove and upgrade when we have ESM support.
     "googleapis",
+    // Imported directly by the Google Workspace directory service, so it is declared explicitly
+    // (pnpm does not expose transitive dependencies). Its version must match the one googleapis
+    // depends on, so it is pinned alongside googleapis above.
+    "googleapis-common",
   ],
 }

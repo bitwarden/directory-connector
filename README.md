@@ -45,25 +45,28 @@ We provide detailed documentation and examples for using the Directory Connector
 
 **Requirements**
 
-- [Node.js](https://nodejs.org) v20 (LTS)
+- [Node.js](https://nodejs.org) v26 (see `.nvmrc`)
+- [pnpm](https://pnpm.io) (version pinned by `packageManager` in `package.json`; run `corepack enable` to use it)
+- [Rust](https://rustup.rs) (to build the `dc-native` keychain module)
 - Windows users: To compile the native node modules used in the app you will need the Visual C++ toolset, available through the standard Visual Studio installer (recommended) or by installing [`windows-build-tools`](https://github.com/felixrieseberg/windows-build-tools) through `npm`. See more at [Compiling native Addon modules](https://github.com/Microsoft/nodejs-guidelines/blob/master/windows-environment.md#compiling-native-addon-modules).
 
 **Run the app**
 
 ```bash
-npm install
-npm run reset # Only necessary if you have previously run the CLI app
-npm run rebuild
-npm run electron
+pnpm install
+pnpm run rebuild
+pnpm run electron
 ```
 
 **Run the CLI**
 
 ```bash
-npm install
-npm run reset # Only necessary if you have previously run the desktop app
-npm run build:cli:watch
+pnpm install
+pnpm run build:native
+pnpm run build:cli:watch
 ```
+
+> **Migrating from npm:** this repository now uses pnpm. After pulling, delete `node_modules` and run `pnpm install`.
 
 You can then run commands from the `./build-cli` folder:
 
@@ -88,7 +91,7 @@ We recently migrated to using Prettier as code formatter. All previous branches 
 1. Check out your local Branch
 2. Run `git merge 225073aa335d33ad905877b68336a9288e89ea10`
 3. Resolve any merge conflicts, commit.
-4. Run `npm run prettier`
+4. Run `pnpm run prettier`
 5. Commit
 6. Run `git merge -Xours 096196fcd512944d1c3d9c007647a1319b032639`
 7. Push

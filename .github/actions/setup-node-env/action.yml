@@ -1,5 +1,5 @@
 name: "Setup Node Environment"
-description: "Sets up Node.js with npm cache"
+description: "Sets up pnpm and Node.js with pnpm cache"
 inputs:
   node-version:
     description: "Node.js version to use"
@@ -12,9 +12,12 @@ inputs:
 runs:
   using: "composite"
   steps:
+    - name: Set up pnpm
+      uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
     - name: Set up Node
       uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
       with:
-        cache: "npm"
-        cache-dependency-path: "**/package-lock.json"
+        cache: "pnpm"
+        cache-dependency-path: "**/pnpm-lock.yaml"
         node-version: ${{ inputs.node-version }}

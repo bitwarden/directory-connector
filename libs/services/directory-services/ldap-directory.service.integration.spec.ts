@@ -17,8 +17,8 @@ import { LdapDirectoryService } from "./ldap-directory.service";
 // These tests integrate with the OpenLDAP docker image and seed data located in the openldap folder.
 // To run theses tests:
 //  Install mkcert, e.g.: brew install mkcert
-//  Configure the environment: npm run test:integration:setup
-//  Run tests: npm run test:integration:watch
+//  Configure the environment: pnpm run test:integration:setup
+//  Run tests: pnpm run test:integration:watch
 
 describe("ldapDirectoryService", () => {
   let logService: MockProxy<LogService>;

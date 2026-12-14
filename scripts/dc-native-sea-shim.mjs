@@ -9,7 +9,7 @@
  * - SEA: resolves the .node binary relative to process.execPath (the SEA binary itself).
  *   pack-sea.mjs copies the .node files alongside the binary, so this works at runtime.
  * - Dev (node build-cli/bwdc.js): resolves the .node binary relative to __dirname
- *   (the build-cli/ output directory). npm run build:native builds to native/ and
+ *   (the build-cli/ output directory). pnpm run build:native builds to native/ and
  *   node_modules/dc-native/ contains the built .node files, so we copy from there.
  *
  * We import createRequire from node:module and immediately assign it to a variable before

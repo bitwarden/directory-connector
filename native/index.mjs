@@ -20,7 +20,7 @@ function loadFirstAvailable(localFiles) {
     }
   }
   throw new Error(
-    `Could not find dc-native binary for ${platform}-${arch}. Run 'npm run build:native' to compile it.`,
+    `Could not find dc-native binary for ${platform}-${arch}. Run 'pnpm run build:native' to compile it.`,
   );
 }
 
