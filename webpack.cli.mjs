@@ -62,7 +62,6 @@ const config = {
   resolve: {
     extensions: [".ts", ".js", ".json"],
     plugins: [new TsconfigPathsPlugin({ configFile: "./tsconfig.json" })],
-    symlinks: false,
     modules: ["node_modules"],
     alias: {
       // dc-native uses import.meta.url to locate .node binaries, which breaks inside a

@@ -18,7 +18,8 @@ on:
       - 'resources/**'
       - 'scripts/**'
       - 'package.json'
-      - 'package-lock.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
       - 'tsconfig.json'
       - 'angular.json'
       - '.github/workflows/build.yml'
@@ -118,13 +119,13 @@ jobs:
         uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
 
       - name: Install
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Build native module
-        run: npm run build:native:release
+        run: pnpm run build:native:release
 
       - name: Package CLI
-        run: npm run dist:cli:lin
+        run: pnpm run dist:cli:lin
 
       - name: Zip
         run: zip -j "dist-cli/bwdc-linux-$_PACKAGE_VERSION.zip" dist-cli/linux/*
@@ -191,13 +192,13 @@ jobs:
           targets: aarch64-apple-darwin
 
       - name: Install
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Build native module
-        run: npm run build:native:release
+        run: pnpm run build:native:release
 
       - name: Package CLI
-        run: npm run dist:cli:mac:arm64
+        run: pnpm run dist:cli:mac:arm64
 
       # Retrieve signing secrets only after dependencies are installed and the build has finished.
       - name: Log in to Azure
@@ -332,13 +333,13 @@ jobs:
           targets: x86_64-pc-windows-msvc
 
       - name: Install
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Build native module
-        run: npm run build:native:release
+        run: pnpm run build:native:release
 
       - name: Package CLI
-        run: npm run dist:cli:win
+        run: pnpm run dist:cli:win
 
       - name: Zip
         shell: cmd
@@ -397,13 +398,13 @@ jobs:
       - name: Print environment
         run: |
           node --version
-          npm --version
+          pnpm --version
 
       - name: Install AST
         run: dotnet tool install --global AzureSignTool --version 4.0.1
 
       - name: Install Node dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Log in to Azure
         uses: bitwarden/gh-actions/azure-login@main
@@ -446,7 +447,7 @@ jobs:
         uses: bitwarden/gh-actions/azure-logout@main
 
       - name: Build & Sign
-        run: npm run dist:win
+        run: pnpm run dist:win
         env:
           ELECTRON_BUILDER_SIGN: 1
           SIGNING_VAULT_URL: ${{ steps.retrieve-secrets.outputs.CODE-SIGNING-VAULT-URL }}
@@ -522,13 +523,13 @@ jobs:
         uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
 
       - name: NPM Install
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: NPM Rebuild
-        run: npm run rebuild
+        run: pnpm run rebuild
 
       - name: NPM Package
-        run: npm run dist:lin
+        run: pnpm run dist:lin
 
       - name: Upload AppImage
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
@@ -577,12 +578,12 @@ jobs:
       - name: Print environment
         run: |
           node --version
-          npm --version
+          pnpm --version
           echo "GitHub ref: $GITHUB_REF"
           echo "GitHub event: $GITHUB_EVENT"
 
       - name: Install Node dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       # Retrieve signing secrets only after dependencies are installed.
       - name: Log in to Azure
@@ -645,7 +646,7 @@ jobs:
           EOF
 
       - name: Build application
-        run: npm run dist:mac
+        run: pnpm run dist:mac
         env:
           APP_STORE_CONNECT_TEAM_ISSUER: ${{ steps.get-kv-secrets.outputs.APP-STORE-CONNECT-TEAM-ISSUER }}
           APP_STORE_CONNECT_AUTH_KEY: KP9P89S243
@@ -721,12 +722,12 @@ jobs:
       - name: Print environment
         run: |
           node --version
-          npm --version
+          pnpm --version
           echo "GitHub ref: $GITHUB_REF"
           echo "GitHub event: $GITHUB_EVENT"
 
       - name: Install Node dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       # Retrieve signing secrets only after dependencies are installed.
       - name: Log in to Azure
@@ -789,7 +790,7 @@ jobs:
           EOF
 
       - name: Build application
-        run: npm run dist:mac:arm64
+        run: pnpm run dist:mac:arm64
         env:
           APP_STORE_CONNECT_TEAM_ISSUER: ${{ steps.get-kv-secrets.outputs.APP-STORE-CONNECT-TEAM-ISSUER }}
           APP_STORE_CONNECT_AUTH_KEY: KP9P89S243

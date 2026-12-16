@@ -12,7 +12,8 @@ on:
       - 'resources/**'
       - 'scripts/**'
       - 'package.json'
-      - 'package-lock.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
       - 'tsconfig.json'
       - 'angular.json'
       - '.github/workflows/build-pr.yml'
@@ -52,10 +53,10 @@ jobs:
           platform: Linux
 
       - name: Install Node dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Build main and renderer
-        run: npm run build
+        run: pnpm run build
 
       - name: Build CLI
-        run: npm run build:cli
+        run: pnpm run build:cli

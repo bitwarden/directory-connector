@@ -1,0 +1,31 @@
+packages:
+  - native
+
+# Supply-chain hardening (VULN-545): only install versions published at least 7 days ago.
+minimumReleaseAge: 10080
+
+# Moved from .npmrc; pnpm 11 only reads auth/registry settings from .npmrc.
+nodeOptions: --max_old_space_size=4096
+
+overrides:
+  undici: 8.12.2
+  # Resolve transitive dependencies to newer patch releases.
+  "cross-spawn@>=7 <7.1.2": 7.1.2
+  "qs@<6.16.2": 6.16.2
+  "brace-expansion@<2": 1.1.22
+  "brace-expansion@>=2 <2.1.8": 2.1.8
+  "minimatch@>=9 <11": 11.0.11
+  "glob@>=10 <14": 14.0.8
+
+# Dependency lifecycle scripts are blocked unless explicitly approved here.
+allowBuilds:
+  # Verifies/optimizes its platform binary; used by @angular/build.
+  esbuild: true
+  # The rest only compile or download a fallback when the prebuilt optional
+  # platform package is missing, so they are not needed.
+  "@parcel/watcher": false
+  lmdb: false
+  msgpackr-extract: false
+  unrs-resolver: false
+  # Only needed for the Squirrel.Windows target; we build nsis/portable.
+  electron-winstaller: false

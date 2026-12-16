@@ -1,5 +1,5 @@
 name: "Setup Node Environment"
-description: "Sets up Node.js with npm cache"
+description: "Sets up Node.js, pnpm via Corepack, and the pnpm store cache"
 inputs:
   node-version:
     description: "Node.js version to use"
@@ -15,6 +15,40 @@ runs:
     - name: Set up Node
       uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
       with:
-        cache: "npm"
-        cache-dependency-path: "**/package-lock.json"
         node-version: ${{ inputs.node-version }}
+
+    # Node 25+ no longer bundles Corepack, so install a pinned version first. Corepack then
+    # installs pnpm at the version and sha512 pinned by packageManager in package.json.
+    # Corepack goes in its own prefix: the Windows runner's global npm prefix already has a
+    # yarn shim that conflicts with the one in the corepack package.
+    - name: Set up pnpm via Corepack
+      shell: bash
+      run: |
+        if [[ "$RUNNER_OS" == "Windows" ]]; then
+          # npm puts global bins directly in the prefix on Windows, not in prefix/bin.
+          bin="$(cygpath -u "$RUNNER_TEMP")/corepack"
+          prefix="$bin"
+        else
+          prefix="$RUNNER_TEMP/corepack"
+          bin="$prefix/bin"
+        fi
+        npm install --global --prefix "$prefix" corepack@0.37.0
+        "$bin/corepack" enable --install-directory "$bin"
+        "$bin/corepack" prepare --activate
+        if [[ "$RUNNER_OS" == "Windows" ]]; then
+          cygpath -w "$bin" >> "$GITHUB_PATH"
+        else
+          echo "$bin" >> "$GITHUB_PATH"
+        fi
+
+    - name: Get pnpm store directory
+      id: pnpm-store
+      shell: bash
+      run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+    - name: Cache pnpm store
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.pnpm-store.outputs.path }}
+        key: ${{ runner.os }}-${{ runner.arch }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+        restore-keys: ${{ runner.os }}-${{ runner.arch }}-pnpm-store-
