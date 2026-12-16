@@ -46,14 +46,14 @@ We provide detailed documentation and examples for using the Directory Connector
 **Requirements**
 
 - [Node.js](https://nodejs.org) v26 (see `.nvmrc`)
-- [pnpm](https://pnpm.io) (version pinned by `packageManager` in `package.json`; run `corepack enable` to use it)
+- [pnpm](https://pnpm.io), installed through [Corepack](https://github.com/nodejs/corepack). The version is pinned by `packageManager` in `package.json`. Node 25 and later no longer bundle Corepack, so install it once with `npm install --global corepack` (or your OS package manager), then run `corepack enable`.
 - [Rust](https://rustup.rs) (to build the `dc-native` keychain module)
 - Windows users: To compile the native node modules used in the app you will need the Visual C++ toolset, available through the standard Visual Studio installer (recommended) or by installing [`windows-build-tools`](https://github.com/felixrieseberg/windows-build-tools) through `npm`. See more at [Compiling native Addon modules](https://github.com/Microsoft/nodejs-guidelines/blob/master/windows-environment.md#compiling-native-addon-modules).
 
 **Run the app**
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm run rebuild
 pnpm run electron
 ```
@@ -61,12 +61,12 @@ pnpm run electron
 **Run the CLI**
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm run build:native
 pnpm run build:cli:watch
 ```
 
-> **Migrating from npm:** this repository now uses pnpm. After pulling, delete `node_modules` and run `pnpm install`.
+> **Migrating from npm:** this repository now uses pnpm. After pulling, set up Corepack as described above, delete `node_modules`, and run `pnpm install --frozen-lockfile`.
 
 You can then run commands from the `./build-cli` folder:
 
