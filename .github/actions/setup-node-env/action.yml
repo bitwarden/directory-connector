@@ -1,5 +1,5 @@
 name: "Setup Node Environment"
-description: "Sets up Node.js with npm cache"
+description: "Sets up Node.js"
 inputs:
   node-version:
     description: "Node.js version to use"
@@ -15,6 +15,6 @@ runs:
     - name: Set up Node
       uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
       with:
-        cache: "npm"
-        cache-dependency-path: "**/package-lock.json"
         node-version: ${{ inputs.node-version }}
+        # A restored npm cache would let npm ci skip the Aikido proxy.
+        package-manager-cache: false
