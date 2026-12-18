@@ -1,7 +1,19 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: ["github>bitwarden/renovate-config"],
-  enabledManagers: ["docker-compose", "github-actions", "npm"],
+  enabledManagers: ["custom.regex", "docker-compose", "github-actions", "npm"],
+  customManagers: [
+    {
+      // Node 25+ no longer bundles Corepack, so the setup-node-env action installs a pinned
+      // corepack from npm before Corepack provisions pnpm from package.json's packageManager.
+      customType: "regex",
+      description: "Pinned corepack version installed in the setup-node-env action",
+      managerFilePatterns: ["/^\\.github/actions/setup-node-env/action\\.yml$/"],
+      matchStrings: ["corepack@(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      depNameTemplate: "corepack",
+      datasourceTemplate: "npm",
+    },
+  ],
   packageRules: [
     {
       groupName: "github-action minor",
