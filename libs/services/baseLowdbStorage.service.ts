@@ -84,7 +84,7 @@ export class LowdbStorageService implements SecureStorageService {
     }
 
     if (this.defaults != null) {
-      this.lockDbFile(() => {
+      await this.lockDbFile(() => {
         this.logService.info("Writing defaults.");
         this.readForNoCache();
         this.db.data = { ...this.defaults, ...this.db.data };
